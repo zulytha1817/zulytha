@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Prediksi Diabetes - Zulytha</title>
+    <style>
+        /* Gaya CSS Premium Tema Navy & Orange */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d2137; /* Navy Blue/Teal */
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .container {
+            background-color: #ffffff; /* Putih Kontras untuk Form */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 420px;
+            color: #333333;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0d2137; /* Judul Navy */
+            border-bottom: 2px solid #ff8c00; /* Garis Oranye di Judul */
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #444;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Agar Padding tidak melebarkan box */
+            font-size: 14px;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #ff8c00; /* Focus ke Oranye */
+            outline: none;
+        }
+
+        select {
+            background-color: #f9f9f9;
+            font-weight: bold;
+            color: #0d2137;
+        }
+
+        button {
+            background-color: #ff8c00; /* Tombol Oranye Terang */
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #e67e00; /* Hover lebih Gelap */
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .diabetic {
+            background-color: #fff1f1;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+
+        .non-diabetic {
+            background-color: #f1f8ff;
+            color: #27ae60;
+            border: 1px solid #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Sistem Prediksi Diabetes Zulytha</h2>
+        <p style="font-size: 12px; color: #777; margin-top: -10px;">Pilih Model & Isi Data Medis</p>
+        
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label>Pilih Model Machine Learning:</label>
+                <select name="model" required>
+                    {% for name in model_names %}
+                        <option value="{{ name }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Pregnancies (Kehamilan)</label>
+                <input type="number" name="pregnancies" required placeholder="Contoh: 1">
+            </div>
+            <div class="form-group">
+                <label>Glucose (Glukosa)</label>
+                <input type="number" name="glucose" required placeholder="Contoh: 120">
+            </div>
+            <div class="form-group">
+                <label>Blood Pressure (Tekanan Darah)</label>
+                <input type="number" name="blood_pressure" required placeholder="Contoh: 80">
+            </div>
+            <div class="form-group">
+                <label>Skin Thickness (Ketebalan Kulit)</label>
+                <input type="number" name="skin_thickness" required placeholder="Contoh: 35">
+            </div>
+            <div class="form-group">
+                <label>Insulin (U/ml)</label>
+                <input type="number" name="insulin" required placeholder="Contoh: 80">
+            </div>
+            <div class="form-group">
+                <label>BMI (Indeks Massa Tubuh)</label>
+                <input type="number" step="any" name="bmi" required placeholder="Contoh: 33.6">
+            </div>
+            <div class="form-group">
+                <label>Diabetes Pedigree Function</label>
+                <input type="number" step="any" name="diabetes_pedigree" required placeholder="Contoh: 0.627">
+            </div>
+            <div class="form-group">
+                <label>Age (Usia)</label>
+                <input type="number" name="age" required placeholder="Contoh: 50">
+            </div>
+            <button type="submit">Jalankan Prediksi</button>
+        </form>
+        
+        {% if prediction %}
+            {% if prediction == 'Diabetic' %}
+                <div class="result-box diabetic">
+                    ⚠ Hasil Prediksi Zulytha: DIABETIC (Positif)
+                </div>
+            {% else %}
+                <div class="result-box non-diabetic">
+                    ✅ Hasil Prediksi Zulytha: NON-DIABETIC (Negatif)
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
